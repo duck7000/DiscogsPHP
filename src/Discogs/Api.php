@@ -73,8 +73,10 @@ class Api
             return false;
         }
         $url = $this->apiUrl;
-        $url .= '/database';
-        $url .= '/search';
+        $url .= '/';
+        $url .= 'database';
+        $url .= '/';
+        $url .= 'search';
         $url .= '?';
         if (!empty($searchInputString)) {
             $url .= 'q=';
