@@ -67,14 +67,16 @@ class Artist extends MdbBase
         // images
         $image = array();
         if (
-            isset($data->images) &&
-            is_array($data->images) &&
-            count($data->images) > 0
-           )
-        {
+            isset($data->images)
+            && is_array($data->images)
+            && count($data->images) > 0
+        ) {
             foreach ($data->images as $imageValue) {
                 if (!empty((array) $imageValue)) {
-                    if (isset($imageValue->type) && $imageValue->type === 'primary') {
+                    if (
+                        isset($imageValue->type)
+                        && $imageValue->type === 'primary'
+                    ) {
                         $image = array(
                             'urlFull' => $imageValue->resource_url ?? null,
                             'url150' => $imageValue->uri150 ?? null,
@@ -88,11 +90,10 @@ class Artist extends MdbBase
         // urls
         $urls = array();
         if (
-            isset($data->urls) &&
-            is_array($data->urls) &&
-            count($data->urls) > 0
-           )
-        {
+            isset($data->urls)
+            && is_array($data->urls)
+            && count($data->urls) > 0
+        ) {
             foreach ($data->urls as $urlsValue) {
                 if (!empty($urlsValue)) {
                     $urls[] = $urlsValue;
@@ -102,11 +103,10 @@ class Artist extends MdbBase
         // members (will be empty by solo artist)
         $members = array();
         if (
-            isset($data->members) &&
-            is_array($data->members) &&
-            count($data->members) > 0
-           )
-        {
+            isset($data->members)
+            && is_array($data->members)
+            && count($data->members) > 0
+        ) {
             foreach ($data->members as $membersValue) {
                 if (!empty((array) $membersValue)) {
                     $members[] = array(
