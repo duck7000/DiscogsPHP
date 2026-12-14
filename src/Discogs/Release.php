@@ -122,11 +122,10 @@ class Release extends MdbBase
         // Artists
         $artists = array();
         if (
-            isset($data->artists) &&
-            is_array($data->artists) &&
-            count($data->artists) > 0
-           )
-        {
+            isset($data->artists)
+            && is_array($data->artists)
+            && count($data->artists) > 0
+        ) {
             foreach ($data->artists as $artistsValue) {
                 if (!empty((array) $artistsValue)) {
                     $artists[] = array(
@@ -140,11 +139,10 @@ class Release extends MdbBase
         // genres
         $genres = array();
         if (
-            isset($data->genres) &&
-            is_array($data->genres) &&
-            count($data->genres) > 0
-           )
-        {
+            isset($data->genres)
+            && is_array($data->genres)
+            && count($data->genres) > 0
+        ) {
             foreach ($data->genres as $genreValue) {
                 if (!empty($genreValue)) {
                     $genres[] = $genreValue;
@@ -154,11 +152,10 @@ class Release extends MdbBase
         // styles
         $styles = array();
         if (
-            isset($data->styles) &&
-            is_array($data->styles) &&
-            count($data->styles) > 0
-           )
-        {
+            isset($data->styles)
+            && is_array($data->styles)
+            && count($data->styles) > 0
+        ) {
             foreach ($data->styles as $styleValue) {
                 if (!empty($styleValue)) {
                     $styles[] = $styleValue;
@@ -168,11 +165,10 @@ class Release extends MdbBase
         // labels
         $labels = array();
         if (
-            isset($data->labels) &&
-            is_array($data->labels) &&
-            count($data->labels) > 0
-           )
-        {
+            isset($data->labels)
+            && is_array($data->labels)
+            && count($data->labels) > 0
+        ) {
             foreach ($data->labels as $labelValue) {
                 if (!empty((array) $labelValue)) {
                     $labels[] = array(
@@ -187,20 +183,18 @@ class Release extends MdbBase
         // formats
         $formats = array();
         if (
-            isset($data->formats) &&
-            is_array($data->formats) &&
-            count($data->formats) > 0
-           )
-        {
+            isset($data->formats)
+            && is_array($data->formats)
+            && count($data->formats) > 0
+        ) {
             foreach ($data->formats as $formatValue) {
                 // descriptions
                 $descriptions = array();
                 if (
-                    isset($formatValue->descriptions) &&
-                    is_array($formatValue->descriptions) &&
-                    count($formatValue->descriptions) > 0
-                   )
-                {
+                    isset($formatValue->descriptions)
+                    && is_array($formatValue->descriptions)
+                    && count($formatValue->descriptions) > 0
+                ) {
                     foreach ($formatValue->descriptions as $descValue) {
                         if (!empty($descValue)) {
                             $descriptions[] = $descValue;
@@ -220,11 +214,10 @@ class Release extends MdbBase
         // identifiers (barcodes, label code, price code, matrix/runouts)
         $identifiers = array();
         if (
-            isset($data->identifiers) &&
-            is_array($data->identifiers) &&
-            count($data->identifiers) > 0
-           )
-        {
+            isset($data->identifiers)
+            && is_array($data->identifiers)
+            && count($data->identifiers) > 0
+        ) {
             foreach ($data->identifiers as $identifiersValue) {
                 if (!empty((array) $identifiersValue)) {
                     $identifiers[] = array(
@@ -238,14 +231,16 @@ class Release extends MdbBase
         // images
         $images = array();
         if (
-            isset($data->images) &&
-            is_array($data->images) &&
-            count($data->images) > 0
-           )
-        {
+            isset($data->images)
+            && is_array($data->images)
+            && count($data->images) > 0
+        ) {
             foreach ($data->images as $indexKey => $imagesValue) {
                 if (!empty((array) $imagesValue)) {
-                    if (isset($imagesValue->type) && $imagesValue->type === 'primary') {
+                    if (
+                        isset($imagesValue->type)
+                        && $imagesValue->type === 'primary'
+                    ) {
                         $images['front'] = array(
                             'urlFull' => $imagesValue->resource_url ?? null,
                             'url150' => $imagesValue->uri150 ?? null,
@@ -259,7 +254,10 @@ class Release extends MdbBase
                             'width' => $imagesValue->width ?? 0,
                             'height' => $imagesValue->height ?? 0
                         );
-                    } elseif (!empty($imagesValue->resource_url) && !empty($imagesValue->uri150)) {
+                    } elseif (
+                        !empty($imagesValue->resource_url)
+                        && !empty($imagesValue->uri150)
+                    ) {
                         $images['other'][] = array(
                             'urlFull' => $imagesValue->resource_url ?? null,
                             'url150' => $imagesValue->uri150 ?? null,
@@ -273,11 +271,10 @@ class Release extends MdbBase
         // credits
         $credits = array();
         if (
-            isset($data->extraartists) &&
-            is_array($data->extraartists) &&
-            count($data->extraartists) > 0
-           )
-        {
+            isset($data->extraartists)
+            && is_array($data->extraartists)
+            && count($data->extraartists) > 0
+        ) {
             foreach ($data->extraartists as $extraartistsValue) {
                 if (!empty($extraartistsValue->name)) {
                     $credits[] = array(
@@ -291,11 +288,10 @@ class Release extends MdbBase
         // companies
         $companies = array();
         if (
-            isset($data->companies) &&
-            is_array($data->companies) &&
-            count($data->companies) > 0
-           )
-        {
+            isset($data->companies)
+            && is_array($data->companies)
+            && count($data->companies) > 0
+        ) {
             foreach ($data->companies as $companiesValue) {
                 if (!empty($companiesValue->name)) {
                     $companies[] = array(
@@ -310,11 +306,10 @@ class Release extends MdbBase
         // videos (youtube)
         $videos = array();
         if (
-            isset($data->videos) &&
-            is_array($data->videos) &&
-            count($data->videos) > 0
-           )
-        {
+            isset($data->videos)
+            && is_array($data->videos)
+            && count($data->videos) > 0
+        ) {
             foreach ($data->videos as $videosValue) {
                 $videos[] = array(
                     'url' => $videosValue->uri ?? null,
@@ -329,15 +324,17 @@ class Release extends MdbBase
         // LengthMinSec and LengthSeconds are always int
         $media = array();
         if (
-            isset($data->tracklist) &&
-            is_array($data->tracklist) &&
-            count($data->tracklist) > 0
-           )
-        {
+            isset($data->tracklist)
+            && is_array($data->tracklist)
+            && count($data->tracklist) > 0
+        ) {
             $trackNumber = '1';
             $discNumber = '1';
             foreach ($data->tracklist as $track) {
-                if (isset($track->position) && stripos($track->position, '-') !== false) {
+                if (
+                    isset($track->position)
+                    && stripos($track->position, '-') !== false
+                ) {
                     // multiple discs
                     $trackPositionParts = explode('-', $track->position);
                     $discNumber = trim($trackPositionParts[0]);
@@ -362,11 +359,10 @@ class Release extends MdbBase
                 // track artists (not the disc/album artists!
                 $trackArtists = array();
                 if (
-                    isset($track->artists) &&
-                    is_array($track->artists) &&
-                    count($track->artists) > 0
-                   )
-                {
+                    isset($track->artists)
+                    && is_array($track->artists)
+                    && count($track->artists) > 0
+                ) {
                     foreach ($track->artists as $trackArtist) {
                         if (!empty((array) $trackArtist)) {
                             $trackArtists[] = array(
