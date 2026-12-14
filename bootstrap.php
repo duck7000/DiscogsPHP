@@ -24,13 +24,3 @@ require_once __DIR__ . '/src/Discogs/Artist.php';
 require_once __DIR__ . '/src/Discogs/Master.php';
 require_once __DIR__ . '/src/Discogs/Search.php';
 
-
-//$discogs = new \Discogs\Release(14769209);
-//echo '<pre>';
-    //print_r($discogs->getReleaseData());
-//echo '/<pre>';
-
-$discogs = new \Discogs\Master(41160);
-echo '<pre>';
-    print_r($discogs->getMasterReleasesData('Vinyl'));
-echo '/<pre>';
