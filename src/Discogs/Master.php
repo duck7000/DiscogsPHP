@@ -65,7 +65,7 @@ class Master extends MdbBase
      *               [title]        string André Hazes ‎– Al 15 Jaar Gewoon André - TV Reclame (1994)
      *               [description]  string EMI, 1994
      *               [runtime]      int (in seconds)
-     *       [media] array indexes represent real disc and tracknumbers
+     *       [media] array (indexes represent real disc and tracknumbers)
      *           [1] array (discnumber)
      *              [1] array (tracknumber) (if vinyl: A1 is returned)
      *                  [title] string Eenzame Kerst
@@ -91,11 +91,10 @@ class Master extends MdbBase
             return $this->masterResults;
         }
         if (
-            isset($masterData->artists) &&
-            is_array($masterData->artists) &&
-            count($masterData->artists) > 0
-           )
-        {
+            isset($masterData->artists)
+            && is_array($masterData->artists)
+            && count($masterData->artists) > 0
+        ) {
             foreach ($masterData->artists as $artistsValue) {
                 if (!empty((array) $artistsValue)) {
                     $artists[] = array(
@@ -109,11 +108,10 @@ class Master extends MdbBase
         // genres
         $genres = array();
         if (
-            isset($masterData->genres) &&
-            is_array($masterData->genres) &&
-            count($masterData->genres) > 0
-           )
-        {
+            isset($masterData->genres)
+            && is_array($masterData->genres)
+            && count($masterData->genres) > 0
+        ) {
             foreach ($masterData->genres as $genreValue) {
                 if (!empty($genreValue)) {
                     $genres[] = $genreValue;
@@ -123,11 +121,10 @@ class Master extends MdbBase
         // styles
         $styles = array();
         if (
-            isset($masterData->styles) &&
-            is_array($masterData->styles) &&
-            count($masterData->styles) > 0
-           )
-        {
+            isset($masterData->styles)
+            && is_array($masterData->styles)
+            && count($masterData->styles) > 0
+        ) {
             foreach ($masterData->styles as $styleValue) {
                 if (!empty($styleValue)) {
                     $styles[] = $styleValue;
@@ -137,14 +134,16 @@ class Master extends MdbBase
         // images
         $images = array();
         if (
-            isset($masterData->images) &&
-            is_array($masterData->images) &&
-            count($masterData->images) > 0
-           )
-        {
+            isset($masterData->images)
+            && is_array($masterData->images)
+            && count($masterData->images) > 0
+        ) {
             foreach ($masterData->images as $indexKey => $imagesValue) {
                 if (!empty((array) $imagesValue)) {
-                    if (isset($imagesValue->type) && $imagesValue->type === 'primary') {
+                    if (
+                        isset($imagesValue->type)
+                        && $imagesValue->type === 'primary'
+                    ) {
                         $images['front'] = array(
                             'urlFull' => $imagesValue->resource_url ?? null,
                             'url150' => $imagesValue->uri150 ?? null,
@@ -158,7 +157,10 @@ class Master extends MdbBase
                             'width' => $imagesValue->width ?? 0,
                             'height' => $imagesValue->height ?? 0
                         );
-                    } elseif (!empty($imagesValue->resource_url) && !empty($imagesValue->uri150)) {
+                    } elseif (
+                        !empty($imagesValue->resource_url)
+                        && !empty($imagesValue->uri150)
+                    ) {
                         $images['other'][] = array(
                             'urlFull' => $imagesValue->resource_url ?? null,
                             'url150' => $imagesValue->uri150 ?? null,
@@ -172,11 +174,10 @@ class Master extends MdbBase
         // videos (youtube)
         $videos = array();
         if (
-            isset($masterData->videos) &&
-            is_array($masterData->videos) &&
-            count($masterData->videos) > 0
-           )
-        {
+            isset($masterData->videos)
+            && is_array($masterData->videos)
+            && count($masterData->videos) > 0
+        ) {
             foreach ($masterData->videos as $videosValue) {
                 $videos[] = array(
                     'url' => $videosValue->uri ?? null,
@@ -191,15 +192,17 @@ class Master extends MdbBase
         // LengthMinSec and LengthSeconds are always int
         $media = array();
         if (
-            isset($masterData->tracklist) &&
-            is_array($masterData->tracklist) &&
-            count($masterData->tracklist) > 0
-           )
-        {
+            isset($masterData->tracklist)
+            && is_array($masterData->tracklist)
+            && count($masterData->tracklist) > 0
+        ) {
             $trackNumber = '1';
             $discNumber = '1';
             foreach ($masterData->tracklist as $track) {
-                if (isset($track->position) && stripos($track->position, '-') !== false) {
+                if (
+                    isset($track->position)
+                    && stripos($track->position, '-') !== false
+                ) {
                     // multiple discs
                     $trackPositionParts = explode('-', $track->position);
                     $discNumber = trim($trackPositionParts[0]);
@@ -224,11 +227,10 @@ class Master extends MdbBase
                 // track artists (not the disc/album artists!
                 $trackArtists = array();
                 if (
-                    isset($track->extraartists) &&
-                    is_array($track->extraartists) &&
-                    count($track->extraartists) > 0
-                   )
-                {
+                    isset($track->extraartists)
+                    && is_array($track->extraartists)
+                    && count($track->extraartists) > 0
+                ) {
                     foreach ($track->extraartists as $trackArtist) {
                         if (!empty((array) $trackArtist)) {
                             $trackArtists[] = array(
@@ -293,13 +295,13 @@ class Master extends MdbBase
             // major formats
             $majorFormats = array();
             if (
-                isset($value->major_formats) &&
-                is_array($value->major_formats) &&
-                count($value->major_formats) > 0
-               )
-            {
-                $category = !empty($value->major_formats[0]) ?
-                                   str_replace(' ', '_', $value->major_formats[0]) : 'unknown';
+                isset($value->major_formats)
+                && is_array($value->major_formats)
+                && count($value->major_formats) > 0
+            ) {
+                $category = !empty($value->major_formats[0])
+                    ? str_replace(' ', '_', $value->major_formats[0])
+                    : 'unknown';
                 foreach ($value->major_formats as $formatValue) {
                     if (!empty($formatValue)) {
                         $majorFormats[] = $formatValue;
